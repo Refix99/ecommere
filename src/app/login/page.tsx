@@ -1,0 +1,57 @@
+import React from 'react';
+import Link from 'next/link';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
+import LoginForm from './LoginForm';
+
+export const metadata = {
+  title: 'เข้าสู่ระบบ | Devforcode Ecommere',
+  description: 'เข้าสู่ระบบเพื่อเข้าถึงสคริปต์ E-commerce ของคุณ',
+};
+
+export default function LoginPage() {
+  return (
+    <>
+      <Header />
+      <main className="min-h-screen flex flex-col items-center justify-center pt-24 pb-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-bg-secondary">
+      {/* Background Ornaments (Subtle) */}
+      <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-white blur-[100px] opacity-60 pointer-events-none" />
+      <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-white blur-[100px] opacity-60 pointer-events-none" />
+
+      {/* Login Card */}
+      <div className="w-full max-w-md relative z-10">
+        
+        {/* Header Text */}
+        <div className="text-center mb-8 reveal active">
+          <h1 className="font-display text-3xl font-bold tracking-tight text-text-primary mb-3">
+            เข้าสู่ระบบ / Sign In
+          </h1>
+          <p className="text-sm text-text-secondary font-body max-w-sm mx-auto leading-relaxed">
+            กรุณาเข้าสู่ระบบด้วยชื่อผู้ใช้งานและรหัสผ่าน เพื่อเข้าถึงบัญชีของคุณ
+          </p>
+        </div>
+
+        {/* Form Container */}
+        <div className="bg-white border border-border rounded-[2rem] p-8 sm:p-10 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)] reveal delay-100 active">
+          <LoginForm />
+        </div>
+
+        {/* Footer Link */}
+        <div className="mt-8 text-center reveal delay-200 active">
+          <p className="font-body text-sm text-text-secondary">
+            ยังไม่มีบัญชี?{' '}
+            <Link 
+              href="/register" 
+              className="font-bold text-accent-primary hover:underline underline-offset-4 transition-all"
+            >
+              สมัครสมาชิกเลย
+            </Link>
+          </p>
+        </div>
+
+      </div>
+    </main>
+    <Footer />
+    </>
+  );
+}
